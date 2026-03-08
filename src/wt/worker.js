@@ -5,5 +5,8 @@ import { parentPort } from 'worker_threads';
 // Send back to main thread
 
 parentPort.on('message', (data) => {
-  // Write your code here
+  // data is the array of numbers. Sort it numerically.
+  const sortedData = data.sort((a, b) => a - b);
+  // Send the sorted array back to the main thread.
+  parentPort.postMessage(sortedData);
 });
